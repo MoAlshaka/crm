@@ -1,0 +1,25 @@
+const puppeteer = require('puppeteer-core');
+setTimeout(()=>{console.log('HARD');process.exit(2);},50000);
+(async () => {
+  const b = await puppeteer.launch({executablePath:'/usr/bin/google-chrome', headless:'new', args:['--no-sandbox','--disable-dev-shm-usage']});
+  const p = await b.newPage();
+  await p.setViewport({width:1280,height:900});
+  const errs=[];
+  p.on('pageerror', e => errs.push(e.message));
+  await p.goto('http://127.0.0.1:8130/ar/login', {waitUntil:'load'});
+  await p.click('button[type=submit]');
+  await new Promise(r=>setTimeout(r,2500));
+  console.log('AFTER LOGIN', p.url());
+  await p.goto('http://127.0.0.1:8130/ar/orders', {waitUntil:'load'});
+  await new Promise(r=>setTimeout(r,1200));
+  console.log('ORDERS selects/containers', await p.evaluate(()=>[document.querySelectorAll('select').length, document.querySelectorAll('.select2-container').length, document.querySelectorAll('tbody tr').length]));
+  await p.screenshot({path:'/tmp/v-orders.png'});
+  await p.goto('http://127.0.0.1:8130/ar/inbox', {waitUntil:'load'});
+  await new Promise(r=>setTimeout(r,1200));
+  await p.screenshot({path:'/tmp/v-inbox.png'});
+  await p.goto('http://127.0.0.1:8130/ar/nope-nope', {waitUntil:'load'});
+  await new Promise(r=>setTimeout(r,600));
+  await p.screenshot({path:'/tmp/v-404.png'});
+  console.log('404 title', await p.title(), 'ERRS', JSON.stringify(errs));
+  await b.close(); process.exit(0);
+})().catch(e=>{console.log('ERR',e.message);process.exit(1);});

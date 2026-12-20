@@ -1,0 +1,231 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Cairo', 'Segoe UI', Tahoma, 'Noto Naskh Arabic', ui-sans-serif, system-ui, sans-serif;
+    --color-brand-50: #eef2ff;
+    --color-brand-100: #e0e7ff;
+    --color-brand-500: #6366f1;
+    --color-brand-600: #4f46e5;
+    --color-brand-700: #4338ca;
+}
+
+@layer base {
+    /* Alpine: hide x-cloak elements until Alpine boots (otherwise the mobile
+       sidebar overlay flashes and swallows the first tap on slow devices). */
+    [x-cloak] { display: none !important; }
+
+    html { font-family: var(--font-sans); }
+    body { @apply bg-slate-100 text-slate-800 antialiased; }
+}
+
+@layer components {
+    .label { @apply mb-1 block text-sm font-medium text-slate-700; }
+    .input { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 disabled:bg-slate-50; }
+    .input-error { @apply border-rose-400 focus:border-rose-500 focus:ring-rose-200; }
+    .hint { @apply mt-1 text-xs text-slate-500; }
+    .error-text { @apply mt-1 text-xs font-medium text-rose-600; }
+
+    .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60; }
+    .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60; }
+    .btn-secondary { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-200 focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60; }
+    .btn-danger { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-rose-600 px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-rose-700 focus:outline-none focus:ring-2 focus:ring-rose-300 focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60; }
+    .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60; }
+    .btn-sm { @apply px-2.5 py-1.5 text-xs; }
+
+    .card { @apply rounded-xl border border-slate-200 bg-white shadow-sm; }
+    .card-header { @apply flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4; }
+    .card-body { @apply p-5; }
+    .card-title { @apply text-base font-semibold text-slate-800; }
+
+    .table { @apply w-full border-collapse text-sm; }
+    .table thead th { @apply whitespace-nowrap bg-slate-50 px-4 py-3 text-start text-xs font-semibold uppercase tracking-wide text-slate-500; }
+    .table tbody td { @apply border-t border-slate-100 px-4 py-3 text-start align-middle text-slate-700; }
+    .table tbody tr:hover { @apply bg-slate-50/70; }
+
+    .badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium; }
+    .badge-slate { @apply inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700; }
+    .badge-indigo { @apply inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-indigo-700; }
+    .badge-emerald { @apply inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700; }
+    .badge-amber { @apply inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-700; }
+    .badge-rose { @apply inline-flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-medium text-rose-700; }
+    .badge-sky { @apply inline-flex items-center gap-1 rounded-full bg-sky-50 px-2.5 py-0.5 text-xs font-medium text-sky-700; }
+
+    .nav-link { @apply flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-slate-800 hover:text-white; }
+    .nav-link-active { @apply bg-indigo-600 text-white hover:bg-indigo-600; }
+    .nav-group { @apply px-3 pb-1 pt-5 text-[11px] font-semibold uppercase tracking-wider text-slate-500; }
+
+    .stat-card { @apply rounded-xl border border-slate-200 bg-white p-4 shadow-sm; }
+    .stat-value { @apply mt-1 text-2xl font-bold text-slate-900; }
+    .stat-label { @apply text-xs font-medium text-slate-500; }
+
+    .page-title { @apply text-xl font-bold text-slate-900; }
+    .page-subtitle { @apply text-sm text-slate-500; }
+    .section-title { @apply text-sm font-semibold text-slate-700; }
+    .divider { @apply border-t border-slate-100; }
+    .kanban { @apply flex gap-4 overflow-x-auto pb-4; }
+    .kanban-col { @apply w-72 shrink-0 rounded-xl bg-slate-50 p-3; }
+    .deal-card { @apply mb-2 cursor-grab rounded-lg border border-slate-200 bg-white p-3 shadow-sm transition hover:border-indigo-300 hover:shadow; }
+}
+
+/* ------------------------------------------------------------------
+   Filter bars: every control the same height, Select2 or not.
+   !important + a deeper selector so Select2's own stylesheet (which Vite
+   loads after this file) cannot win the tie and shrink the control.
+   ------------------------------------------------------------------ */
+.filter-bar > * { min-width: 0; }
+.filter-bar .input,
+.filter-bar select.input { height: 2.5rem !important; }
+
+/* ------------------------------------------------------------------
+   Select2, restyled to match the app's .input look (RTL + LTR)
+   ------------------------------------------------------------------ */
+.select2-container,
+.filter-bar .select2-container { width: 100% !important; height: 2.5rem !important; }
+.select2-container .select2-selection--single,
+.filter-bar .select2-selection--single { height: 2.5rem !important; }
+.select2-container--default .select2-selection--single {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    height: 2.5rem !important;
+    border: 1px solid var(--color-slate-300);
+    border-radius: 0.5rem;
+    background-color: #fff;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+    padding: 0 0.75rem;
+    transition: border-color .15s, box-shadow .15s;
+}
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    padding: 0;
+    line-height: 2.2rem;
+    color: var(--color-slate-900);
+    font-size: 0.875rem;
+    width: 100%;
+}
+.select2-container--default .select2-selection--single .select2-selection__placeholder {
+    color: var(--color-slate-400);
+}
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    inset-inline-end: 0.5rem;
+    inset-inline-start: auto;
+    width: 1.5rem;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.select2-container--default .select2-selection--single .select2-selection__arrow b {
+    border-color: var(--color-slate-400) transparent transparent transparent;
+    margin-top: -2px;
+}
+.select2-container--default.select2-container--focus .select2-selection--single,
+.select2-container--default.select2-container--open .select2-selection--single {
+    border-color: var(--color-indigo-500);
+    box-shadow: 0 0 0 2px var(--color-indigo-200);
+    outline: none;
+}
+.select2-container--default.select2-container--disabled .select2-selection--single {
+    background-color: var(--color-slate-50);
+    opacity: .75;
+}
+.select2-dropdown.crm-select2-dropdown {
+    border: 1px solid var(--color-slate-200);
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.15);
+    overflow: hidden;
+    z-index: 60;
+}
+.select2-container--default .select2-search--dropdown .select2-search__field {
+    border: 1px solid var(--color-slate-300);
+    border-radius: 0.375rem;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.875rem;
+    outline: none;
+}
+.select2-container--default .select2-results__option--highlighted[aria-selected] {
+    background-color: var(--color-indigo-600);
+    color: #fff;
+}
+.select2-container--default .select2-results__option[aria-selected=true] {
+    background-color: var(--color-indigo-50);
+    color: var(--color-indigo-700);
+}
+.select2-container--default[dir="rtl"] .select2-selection--single .select2-selection__arrow {
+    inset-inline-start: 0.5rem;
+    inset-inline-end: auto;
+}
+.select2-container--default[dir="rtl"] .select2-selection--single .select2-selection__rendered {
+    text-align: right;
+    padding-inline-start: 1.5rem;
+    padding-inline-end: 0;
+}
+.select2-container--default[dir="ltr"] .select2-selection--single .select2-selection__rendered {
+    padding-inline-end: 1.5rem;
+    padding-inline-start: 0;
+}
+.select2-container--default .select2-results__option { font-size: 0.875rem; padding: 0.45rem 0.75rem; }
+.select2-container--default .select2-results__group,
+.select2-container--default .select2-results__option[role=group] { font-weight: 600; }
+
+/* ---------------------------------------------------------------------------
+   Processing state for action buttons (spinner + "جارٍ...") and the password
+   visibility toggle on the login screens.
+--------------------------------------------------------------------------- */
+.btn-spinner {
+    display: inline-block;
+    width: 0.95em;
+    height: 0.95em;
+    vertical-align: -0.12em;
+    margin-inline-end: 0.4rem;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 9999px;
+    animation: btn-spin 0.6s linear infinite;
+}
+
+@keyframes btn-spin {
+    to { transform: rotate(360deg); }
+}
+
+.is-loading {
+    cursor: progress;
+    opacity: 0.85;
+}
+
+.is-loading:disabled,
+.is-loading[aria-busy="true"] {
+    opacity: 0.85;
+}
+
+.password-field { position: relative; direction: ltr; }
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    inset-inline-end: 0.5rem;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.375rem;
+    color: var(--color-slate-400);
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+.password-toggle:hover { color: var(--color-slate-600); background: var(--color-slate-100); }
+.password-toggle:focus-visible { outline: 2px solid var(--color-indigo-500); outline-offset: 1px; }
+.password-toggle [data-eye-off] { display: none; }
+.password-toggle[data-visible="1"] [data-eye-show] { display: none; }
+.password-toggle[data-visible="1"] [data-eye-off] { display: block; }
